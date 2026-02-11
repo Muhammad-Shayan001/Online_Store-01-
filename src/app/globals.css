@@ -1,26 +1,365 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), "Fraunces", ui-serif, system-ui;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2.25rem;
+  --radius-4xl: 3rem;
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-chocolate-100: var(--chocolate-100);
+  --color-chocolate-300: var(--chocolate-300);
+  --color-chocolate-500: var(--chocolate-500);
+  --color-chocolate-700: var(--chocolate-700);
+  --color-chocolate-900: var(--chocolate-900);
+
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-yellow: var(--accent-yellow);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+}
+
+:root {
+  /* Fresh / Nature Theme - "Mint & Forest" Aesthetic (Light Mode) */
+  --background: #F1F8E9; /* Light Mint Cream */
+  --foreground: #000000; /* Full Black */
+
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  
+  --primary: #43A047; /* Vibrant Green */
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #E8F5E9; /* Pale Green */
+  --secondary-foreground: #000000;
+  
+  --muted: #E8F5E9;
+  --muted-foreground: #000000;
+  
+  --accent: #A5D6A7; /* Soft Green Accent */
+  --accent-foreground: #000000;
+  
+  --destructive: #E53935;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #C8E6C9;
+  --input: #C8E6C9;
+  --ring: #43A047;
+  
+  --font-body: 'Quicksand', sans-serif;
+  --font-heading: 'Fraunces', serif;
+
+  --gradient-1: rgba(76, 175, 80, 0.08); /* Green tint */
+  --gradient-2: rgba(255, 235, 59, 0.08); /* Yellow tint */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(76, 175, 80, 0.1);
+  --glass-shadow: rgba(76, 175, 80, 0.1);
+
+  /* Brand Colors (Greens) */
+  --brand-50: #F1F8E9;
+  --brand-100: #DCEDC8;
+  --brand-200: #C5E1A5;
+  --brand-300: #AED581;
+  --brand-400: #9CCC65;
+  --brand-500: #8BC34A;
+  --brand-600: #7CB342;
+  --brand-700: #689F38;
+  --brand-800: #558B2F;
+  --brand-900: #33691E;
+
+  /* Chocolate Colors (Neutrals/Earth) */
+  --chocolate-100: #F5F5F5;
+  --chocolate-300: #E0E0E0;
+  --chocolate-500: #9E9E9E;
+  --chocolate-700: #616161;
+  --chocolate-900: #000000;
+
+  --accent-blue: #4FC3F7;
+  --accent-yellow: #FFF176;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+     /* Auto-switch to dark if system prefers it, or use .dark class */
+     /* We will explicitly define .dark class below for manual toggling if needed */
   }
+}
+
+.dark {
+  /* Baking / Sweet Theme - "Dark Chocolate" Aesthetic */
+  --background: #0a0a0a; 
+  --foreground: #FAFAFA;
+
+  --card: #171717;
+  --card-foreground: #d4d4d4;
+  
+  --popover: #171717;
+  --popover-foreground: #FAFAFA;
+  
+  --primary: #F8BBD0; /* Soft Pink text/buttons */
+  --primary-foreground: #3E2723;
+  
+  --secondary: #262626; /* Dark gray for secondary backgrounds */
+  --secondary-foreground: #eeb9cc;
+  
+  --muted: #262626;
+  --muted-foreground: #A3A3A3;
+  
+  --accent: #171717;
+  --accent-foreground: #81D4FA;
+  
+  --destructive: #EF5350;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #262626;
+  --input: #262626;
+  --ring: #F8BBD0;
+
+  --gradient-1: rgba(248, 187, 208, 0.08);
+  --gradient-2: rgba(129, 212, 250, 0.05);
+  --glass-bg: rgba(23, 23, 23, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: rgba(0, 0, 0, 0.2);
+
+  /* Brand Colors (Dark Chocolate / Pink) */
+  --brand-50: #0a0a0a;
+  --brand-100: #171717;
+  --brand-200: #262626;
+  --brand-300: #F48FB1;
+  --brand-400: #F06292;
+  --brand-500: #EC407A;
+  --brand-600: #D81B60;
+  --brand-700: #C2185B;
+  --brand-800: #AD1457;
+  --brand-900: #880E4F;
+
+  /* Chocolate Colors (Grays) */
+  --chocolate-100: #2a2a2a;
+  --chocolate-300: #a3a3a3;
+  --chocolate-500: #d4d4d4;
+  --chocolate-700: #e5e5e5;
+  --chocolate-900: #ffffff;
+
+  --accent-blue: #81D4FA;
+  --accent-yellow: #FFF59D;
+}
+
+/* Atmospheric Background */
+body {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(circle at 10% 20%, var(--gradient-1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--gradient-2) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px var(--glass-shadow);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.dark .glass-panel {
+  background: rgba(20, 20, 20, 0.5);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Premium Gradients */
+.text-gradient-premium {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 via-zinc-600 to-zinc-900 dark:from-white dark:via-zinc-400 dark:to-white;
+}
+
+/* Animations */
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.dark .glass-panel {
+  background: rgba(20, 20, 20, 0.5);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Premium Gradients */
+.text-gradient-premium {
+  background: linear-gradient(135deg, #18181b 0%, #52525b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gradient-premium {
+  background: linear-gradient(135deg, #1b1b1b 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-gradient {
+  background: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+}
+
+.text-glow {
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Animations */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(40px, -60px) scale(1.15);
+  }
+
+  66% {
+    transform: translate(-30px, 30px) scale(0.85);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 10s ease-in-out infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Shimmer animation for skeletons */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+} 
+
+
+/* ---------------------------------------------------------------------------------- */
